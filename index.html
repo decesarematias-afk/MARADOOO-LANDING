@@ -1367,5 +1367,21 @@ window.addEventListener('scroll', () => {
 });
 </script>
 
+<script>
+window.addEventListener('load', function() {
+  var params = new URLSearchParams(window.location.search);
+  var tab = params.get('tab');
+  if (tab) {
+    setTimeout(function() {
+      document.querySelectorAll('button, a, [role="tab"]').forEach(function(el) {
+        if (el.textContent.trim().toLowerCase().includes(tab.toLowerCase())) {
+          el.click();
+        }
+      });
+    }, 1500);
+  }
+});
+</script>
+
 </body>
 </html>
