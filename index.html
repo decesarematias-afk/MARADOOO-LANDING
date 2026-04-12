@@ -1373,11 +1373,14 @@ window.addEventListener('load', function() {
   var tab = params.get('tab');
   if (tab) {
     setTimeout(function() {
-      document.querySelectorAll('button, a, [role="tab"]').forEach(function(el) {
-        if (el.textContent.trim().toLowerCase().includes(tab.toLowerCase())) {
-          el.click();
+      var tabMap = { 'maradona': 0, 'maradoniano': 1, 'hincha': 2 };
+      var index = tabMap[tab.toLowerCase()];
+      if (index !== undefined) {
+        var buttons = document.querySelectorAll('nav button, .tabs button, [role="tablist"] button, header button');
+        if (buttons.length >= 3) {
+          buttons[index].click();
         }
-      });
+      }
     }, 1500);
   }
 });
